@@ -1703,10 +1703,9 @@ class TestMixedConversions:
         if hasattr(new_manager_model, "age"):
             assert new_manager_model.age == new_manager_dict["age"]
 
-        # Connect new manager to existing employees (direct reports)
+        # Reassign existing employees to the new manager
         for report_node in report_nodes:
-            new_ogm_manager.direct_reports.connect(report_node)
-            report_node.manager.replace(new_ogm_manager)
+            report_node.manager.reconnect(ogm_manager, new_ogm_manager)
 
         # Convert back to Pydantic to see full ecosystem
         final_manager = Converter.to_pydantic(new_ogm_manager)
