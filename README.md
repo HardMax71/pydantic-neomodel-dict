@@ -51,7 +51,7 @@ pip install pydantic-neomodel-dict
 
 - Python 3.10–3.12
 - pydantic 2.0.0+
-- neomodel 5.0.0+
+- neomodel 6.0.0+
 
 ## Basic Usage
 

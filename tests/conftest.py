@@ -1,6 +1,6 @@
 import pytest
 from neo4j import GraphDatabase
-from neomodel import config, db
+from neomodel import db
 
 CYPHER_CLEAR_DB_QUERY = "MATCH (n) DETACH DELETE n"
 
@@ -15,11 +15,8 @@ def db_connection():
         encrypted=False,
         # Set minimum severity to WARNING, INFO will return tons of BS about cartesian product
         notifications_min_severity='WARNING',
-        notifications_disabled_categories=['PERFORMANCE']
+        notifications_disabled_classifications=['PERFORMANCE']
     )
-
-    # Assign the custom driver to neomodel's config
-    config.DRIVER = driver
 
     # Test connection first to fail early if there's an issue
     try:
